@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>J.A.R.V.I.S.</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+
+  <div class="hud-wrapper">
+
+    <!-- Top HUD bar -->
+    <div class="hud-top">
+      <div class="hud-logo">
+        <div class="arc-reactor">
+          <div class="arc-ring ring-1"></div>
+          <div class="arc-ring ring-2"></div>
+          <div class="arc-core"></div>
+        </div>
+        <div class="logo-text">
+          <span class="logo-title">J.A.R.V.I.S.</span>
+          <span class="logo-sub">Just A Rather Very Intelligent System</span>
+        </div>
+      </div>
+      <div class="hud-stats">
+        <div class="stat">
+          <span class="stat-label">STATUS</span>
+          <span class="stat-value online" id="status-val">ONLINE</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">UPTIME</span>
+          <span class="stat-value" id="uptime-val">00:00:00</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">SYSTEM</span>
+          <span class="stat-value">MARK VII</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main layout -->
+    <div class="hud-main">
+
+      <!-- Left panel -->
+      <div class="side-panel left-panel">
+        <div class="panel-header">SYSTEM ANALYSIS</div>
+        <div class="bar-group">
+          <div class="bar-label">NEURAL CORE</div>
+          <div class="bar-track"><div class="bar-fill" style="--pct:94%"></div></div>
+          <span class="bar-pct">94%</span>
+        </div>
+        <div class="bar-group">
+          <div class="bar-label">MEMORY BANKS</div>
+          <div class="bar-track"><div class="bar-fill" style="--pct:78%"></div></div>
+          <span class="bar-pct">78%</span>
+        </div>
+        <div class="bar-group">
+          <div class="bar-label">RESPONSE</div>
+          <div class="bar-track"><div class="bar-fill" style="--pct:100%"></div></div>
+          <span class="bar-pct">100%</span>
+        </div>
+        <div class="bar-group">
+          <div class="bar-label">AI INFERENCE</div>
+          <div class="bar-track"><div class="bar-fill" style="--pct:87%"></div></div>
+          <span class="bar-pct">87%</span>
+        </div>
+
+        <div class="panel-header mt">ACTIVE MODULES</div>
+        <div class="module-list">
+          <div class="module active">⬡ Language Engine</div>
+          <div class="module active">⬡ Context Memory</div>
+          <div class="module active">⬡ Knowledge Base</div>
+          <div class="module active">⬡ Response Stream</div>
+          <div class="module">⬡ Voice Interface</div>
+        </div>
+
+        <div class="panel-header mt">RADAR</div>
+        <div class="radar-wrap">
+          <canvas id="radar-canvas" width="140" height="140"></canvas>
+        </div>
+      </div>
+
+      <!-- Chat area -->
+      <div class="chat-container">
+        <div class="scan-line"></div>
+        <div class="messages-area" id="messages-area">
+          <div class="message jarvis">
+            <div class="msg-header">
+              <span class="msg-tag">J.A.R.V.I.S.</span>
+              <span class="msg-time" id="init-time"></span>
+            </div>
+            <div class="msg-body">Good day, Sir. All systems are fully operational. I am J.A.R.V.I.S., your personal AI assistant. How may I be of service?</div>
+          </div>
+        </div>
+
+        <div class="input-area">
+          <div class="input-wrapper">
+            <div class="input-prefix">›</div>
+            <textarea
+              id="user-input"
+              placeholder="Enter your query, Sir..."
+              rows="1"
+              autocomplete="off"
+              spellcheck="false"
+            ></textarea>
+            <button id="send-btn" title="Send">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M22 2L11 13M22 2L15 22L11 13M22 2L2 9L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+          <div class="input-actions">
+            <button class="action-btn" id="clear-btn">⟳ Clear Memory</button>
+            <span class="input-hint">Enter to send · Shift+Enter for new line</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right panel -->
+      <div class="side-panel right-panel">
+        <div class="panel-header">WAVEFORM</div>
+        <canvas id="wave-canvas" width="160" height="60"></canvas>
+
+        <div class="panel-header mt">CONVERSATION LOG</div>
+        <div class="log-area" id="log-area"></div>
+
+        <div class="panel-header mt">QUICK COMMANDS</div>
+        <div class="quick-cmds">
+          <button class="quick-btn" data-q="What is your current status?">System Status</button>
+          <button class="quick-btn" data-q="Give me a brief analysis of today's technology trends.">Tech Analysis</button>
+          <button class="quick-btn" data-q="Tell me something fascinating about the universe.">Universe Facts</button>
+          <button class="quick-btn" data-q="What are your capabilities?">Capabilities</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="hud-bottom">
+      <span class="bottom-item">STARK INDUSTRIES © 2024</span>
+      <span class="bottom-item blink">● SECURE CONNECTION</span>
+      <span class="bottom-item" id="msg-count">MESSAGES: 0</span>
+      <span class="bottom-item">POWERED BY CLAUDE AI</span>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
